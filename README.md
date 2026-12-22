@@ -29,11 +29,19 @@ After the first load, the app keeps its files in the browser cache and works wit
 - Ten-question quiz with instant feedback
 - Searchable glossary with 33 terms
 
+## How it deploys
+
+Every push to `main` runs `.github/workflows/pages.yml`. The workflow:
+
+1. Generates the app icons with `tools/make_icons.py`.
+2. Builds the static site into `_site/` with `tools/build_site.py` (which fills the Jekyll-style includes).
+3. Uploads `_site/` and deploys it to GitHub Pages.
+
 ## Project files
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Page template. GitHub Pages fills in the sections with Jekyll includes. |
+| `index.html` | Page template. The build fills in the section includes. |
 | `_includes/` | One HTML file per section (hero, tube, physics, image quality, positioning, safety, maths, quiz, glossary). |
 | `css/base.css` | Base styles, header, hero, section layout and tube section. |
 | `css/sections.css` | Physics, image quality, positioning atlas and radiation safety. |
@@ -44,22 +52,21 @@ After the first load, the app keeps its files in the browser cache and works wit
 | `js/app.js` | Install button and service worker registration. |
 | `manifest.webmanifest` | App name, colours, icons and shortcuts. |
 | `sw.js` | Service worker for offline use. |
-| `icons/` | App icons (192, 512, maskable, Apple touch). |
-| `tools/build_site.py` | Builds a local copy in `_site/` without Jekyll. |
-| `tools/make_icons.py` | Generates the icons without any extra libraries. |
+| `tools/build_site.py` | Builds the local copy in `_site/`. |
+| `tools/make_icons.py` | Generates the app icons (192, 512, maskable, Apple touch) during each deploy. |
+| `.github/workflows/pages.yml` | Builds and deploys to GitHub Pages. |
 
-All paths are relative, so the app works from a GitHub Pages project site such as `/RADLAB/`.
+All paths are relative, so the app works from the GitHub Pages project site at `/RADLAB/`.
 
 ## Run locally
 
 ```bash
+python3 tools/make_icons.py
 python3 tools/build_site.py
 python3 -m http.server 3000 --directory _site
 ```
 
 Then open http://localhost:3000/.
-
-If you have Ruby and Jekyll, `bundle exec jekyll serve` also works because `index.html` is a standard Jekyll page with empty front matter.
 
 ## Disclaimer
 
