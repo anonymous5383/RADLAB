@@ -135,6 +135,10 @@ button, a { touch-action: manipulation; }
   background: rgba(95, 212, 255, 0.06); color: var(--soft);
   font-size: 0.84rem; line-height: 1.55;
 }
+.install-msg strong { display: block; margin-bottom: 4px; color: var(--text, #e9f1ff); }
+.install-msg p { margin: 6px 0 0; }
+.install-msg ol { margin: 0; padding-left: 1.25em; display: grid; gap: 3px; }
+.install-msg em { color: var(--text, #e9f1ff); font-style: normal; font-weight: 600; }
 .nav-wrap { padding-left: max(28px, env(safe-area-inset-left)); padding-right: max(28px, env(safe-area-inset-right)); }
 .wrap { padding-left: max(28px, env(safe-area-inset-left)); padding-right: max(28px, env(safe-area-inset-right)); }
 .site-footer { padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
