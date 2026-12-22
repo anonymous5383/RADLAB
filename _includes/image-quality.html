@@ -1,0 +1,85 @@
+    <section class="section" id="image">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span>03</span> / Image quality</p>
+          <h2>A good image is a balance of contrast, detail and noise.</h2>
+          <p class="section-lead">You cannot judge exposure by how bright the image looks on a digital monitor. Learn what each quality factor depends on, and what to change when the image is not good enough.</p>
+        </div>
+
+        <div class="iq-grid">
+          <article class="card iq-card">
+            <p class="iq-label">Display</p>
+            <h3>Brightness and contrast</h3>
+            <p>In digital radiography, window level sets brightness and window width sets contrast on the monitor. They change the look of the image, not the patient dose.</p>
+            <p class="iq-fix"><strong>Improve it:</strong> use the display preset for the exam. Do not use windowing to hide an exposure error.</p>
+          </article>
+          <article class="card iq-card">
+            <p class="iq-label">Detail</p>
+            <h3>Spatial resolution</h3>
+            <p>How small a structure can be seen as a separate detail. It depends on focal spot size, OID, SID, detector pixels and motion. It is often measured in line pairs per millimetre.</p>
+            <p class="iq-fix"><strong>Improve it:</strong> small focal spot, small OID, long SID, and no motion.</p>
+          </article>
+          <article class="card iq-card">
+            <p class="iq-label">Tissue differences</p>
+            <h3>Contrast resolution</h3>
+            <p>How well you can separate tissues with similar attenuation, such as soft tissue and fluid. Scattered radiation lowers it.</p>
+            <p class="iq-fix"><strong>Improve it:</strong> collimate tightly, use a grid when needed, choose an appropriate kVp, and control scatter.</p>
+          </article>
+          <article class="card iq-card">
+            <p class="iq-label">Graininess</p>
+            <h3>Noise (quantum mottle)</h3>
+            <p>Noise is graininess from too few photons at the detector. It hides low-contrast detail and usually means the exposure is too low for the part.</p>
+            <p class="iq-fix"><strong>Improve it:</strong> use enough mAs for the part and detector. Check EI and DI.</p>
+          </article>
+          <article class="card iq-card">
+            <p class="iq-label">Geometry</p>
+            <h3>Magnification and distortion</h3>
+            <p>Magnification makes the image larger than the object. Elongation and foreshortening come from tube, part and receptor alignment errors.</p>
+            <p class="iq-fix"><strong>Improve it:</strong> keep the part close to the receptor and the beam perpendicular. Use MF = SID / SOD.</p>
+          </article>
+          <article class="card iq-card">
+            <p class="iq-label">Time</p>
+            <h3>Motion</h3>
+            <p>Movement during the exposure blurs edges. Longer exposure times make motion more likely, especially in children, trauma and patients who cannot hold still.</p>
+            <p class="iq-fix"><strong>Improve it:</strong> use the shortest time that gives enough mAs (higher mA). Give clear instructions and use support.</p>
+          </article>
+        </div>
+
+        <div class="card ei-panel">
+          <div class="ei-left">
+            <h3>Reading the exposure number: EI and DI</h3>
+            <ul class="bullets">
+              <li>EI is a vendor-specific number. It relates to how much radiation reached the image receptor. It is not a direct measure of patient dose.</li>
+              <li>Every system has a target EI set by the department. The deviation index (DI) tells you how far the received EI is from that target.</li>
+              <li>EI depends on part thickness and collimation too. Always look at the image before you trust the number.</li>
+            </ul>
+            <table class="di-table">
+              <caption class="sr-only">Receptor exposure for common deviation index values</caption>
+              <thead><tr><th scope="col">DI</th><th scope="col">Receptor exposure vs target</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>1.00× — on target</td></tr>
+                <tr><td>+1</td><td>1.26× — about 26% high</td></tr>
+                <tr><td>+3</td><td>2.00× — double</td></tr>
+                <tr><td>−1</td><td>0.79× — about 21% low</td></tr>
+                <tr><td>−3</td><td>0.50× — half</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">Many departments accept DI within ±1. Some use different ranges for certain exams. Follow your own policy.</p>
+          </div>
+          <div class="di-calc">
+            <p class="minihead">Try the DI formula</p>
+            <p class="di-formula">DI = 10 × log₁₀ (EI received ÷ EI target)</p>
+            <div class="field-row">
+              <label class="field"><span>EI received</span><input id="di-ei" type="number" min="1" step="1" value="210" inputmode="decimal"></label>
+              <label class="field"><span>EI target</span><input id="di-target" type="number" min="1" step="1" value="200" inputmode="decimal"></label>
+            </div>
+            <div class="di-result">
+              <p class="result-kicker">Deviation index</p>
+              <p class="di-out" id="di-out" aria-live="polite">+0.2</p>
+              <p class="di-factor" id="di-factor">Receptor exposure ≈ 1.05 × target</p>
+              <p class="di-status good" id="di-status">Within the usual ±1 range.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

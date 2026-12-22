@@ -1,0 +1,114 @@
+    <section class="section" id="physics">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span>02</span> / Beam physics</p>
+          <h2>The beam is a spectrum, not a single ray.</h2>
+          <p class="section-lead">kVp shapes the energies. mAs sets how many photons fly. What happens next depends on the atoms they meet.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card ix-card photoelectric">
+            <p class="ix-tag">Absorbed · image contrast</p>
+            <h3>Photoelectric</h3>
+            <p>A photon gives all its energy to an inner-shell electron and disappears. This happens much more in bone than in soft tissue, so it builds the contrast in the image.</p>
+          </article>
+          <article class="card ix-card compton">
+            <p class="ix-tag">Scattered · fog and staff dose</p>
+            <h3>Compton</h3>
+            <p>A photon hits a loosely bound outer electron, gives up some energy and leaves in a new direction. Scatter fogs the image and is the main source of radiation dose to staff.</p>
+          </article>
+          <article class="card ix-card coherent">
+            <p class="ix-tag">Direction change · minor</p>
+            <h3>Coherent</h3>
+            <p>A low-energy photon changes direction without losing energy. It is a small part of the beam and has little effect on the image.</p>
+          </article>
+          <article class="card ix-card transmitted">
+            <p class="ix-tag">Passes through · signal</p>
+            <h3>Transmitted</h3>
+            <p>A photon crosses the patient without interacting. These photons carry the information that the detector records and turns into the image.</p>
+          </article>
+        </div>
+
+        <div class="card lab">
+          <div class="lab-chart">
+            <svg id="spectrum-chart" viewBox="0 0 560 260" role="img" aria-label="X-ray emission spectrum: photon energy in keV on the horizontal axis and relative photon count on the vertical axis.">
+              <defs>
+                <linearGradient id="specFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5fd4ff" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#5fd4ff" stop-opacity=".02"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#9cc0e0" stroke-opacity=".12">
+                <line x1="54" y1="167" x2="536" y2="167"/>
+                <line x1="54" y1="120" x2="536" y2="120"/>
+                <line x1="54" y1="73" x2="536" y2="73"/>
+                <line x1="54" y1="26" x2="536" y2="26"/>
+                <line x1="150.4" y1="26" x2="150.4" y2="214"/>
+                <line x1="246.8" y1="26" x2="246.8" y2="214"/>
+                <line x1="343.2" y1="26" x2="343.2" y2="214"/>
+                <line x1="439.6" y1="26" x2="439.6" y2="214"/>
+                <line x1="536" y1="26" x2="536" y2="214"/>
+              </g>
+              <g stroke="#9cc0e0" stroke-opacity=".3">
+                <line x1="54" y1="26" x2="54" y2="214"/>
+                <line x1="54" y1="214" x2="536" y2="214"/>
+              </g>
+              <g class="chart-labels">
+                <text x="54" y="232" text-anchor="middle">0</text>
+                <text x="150.4" y="232" text-anchor="middle">30</text>
+                <text x="246.8" y="232" text-anchor="middle">60</text>
+                <text x="343.2" y="232" text-anchor="middle">90</text>
+                <text x="439.6" y="232" text-anchor="middle">120</text>
+                <text x="536" y="232" text-anchor="middle">150</text>
+                <text x="536" y="250" text-anchor="end">photon energy (keV)</text>
+                <text x="54" y="16">relative photons</text>
+              </g>
+              <path id="spec-area" fill="url(#specFill)" d=""/>
+              <polyline id="spec-line" fill="none" stroke="#7fe3ff" stroke-width="2" stroke-linejoin="round" points=""/>
+              <text id="spec-k-label" x="270" y="46" class="svg-accent">K peaks</text>
+            </svg>
+          </div>
+          <div class="lab-controls">
+            <div class="slider-block">
+              <label for="spec-kvp"><span>Tube voltage</span><output id="spec-kvp-out" for="spec-kvp">120 kVp</output></label>
+              <input id="spec-kvp" type="range" min="50" max="140" step="1" value="120">
+              <span class="slider-hint">Sets photon energy and penetration.</span>
+            </div>
+            <div class="slider-block">
+              <label for="spec-mas"><span>Tube current–time</span><output id="spec-mas-out" for="spec-mas">40 mAs</output></label>
+              <input id="spec-mas" type="range" min="1" max="50" step="1" value="40">
+              <span class="slider-hint">Sets the number of photons. The shape stays the same.</span>
+            </div>
+            <div class="spec-readouts">
+              <div class="readout"><span>Max photon energy</span><strong id="out-max">120 keV</strong></div>
+              <div class="readout"><span>Relative quantity</span><strong id="out-qty">59%</strong></div>
+            </div>
+            <p class="lab-note">Relative quantity is shown against 140 kVp and 50 mAs. Raising kVp shifts the curve to the right and makes it taller. Raising mAs makes it taller only.</p>
+            <p class="lab-note">Teaching model: filtered bremsstrahlung plus tungsten K peaks (59 and 67 keV). Real spectra also depend on target angle, filtration and generator waveform.</p>
+          </div>
+        </div>
+
+        <div class="formula-grid">
+          <div class="formula-card">
+            <p class="f-label">Inverse square law</p>
+            <p class="f-eq">I₁ / I₂ = (d₂ / d₁)²</p>
+            <p class="f-note">Double the distance from a point source. The intensity falls to one quarter.</p>
+          </div>
+          <div class="formula-card">
+            <p class="f-label">Direct square law</p>
+            <p class="f-eq">mAs₂ = mAs₁ × (d₂ / d₁)²</p>
+            <p class="f-note">Move the tube farther. Raise mAs to keep the same exposure at the detector.</p>
+          </div>
+          <div class="formula-card">
+            <p class="f-label">Magnification</p>
+            <p class="f-eq">MF = SID / SOD<br>SOD = SID − OID</p>
+            <p class="f-note">A longer SID or a smaller OID gives less magnification and sharper detail.</p>
+          </div>
+          <div class="formula-card">
+            <p class="f-label">15% rule</p>
+            <p class="f-eq">kVp +15% ≈ exposure ×2<br>→ halve the mAs</p>
+            <p class="f-note">A rule of thumb. Always check the EI or DI on the image.</p>
+          </div>
+        </div>
+      </div>
+    </section>
