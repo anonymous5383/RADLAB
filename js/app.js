@@ -12,9 +12,29 @@
       installBtn.hidden = true;
     } else {
       let deferredPrompt = null;
-      const showInstallMsg = (text) => {
-        installMsg.textContent = text;
+      const ua = navigator.userAgent || '';
+      const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isInApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|MicroMessenger|Telegram|Twitter|TikTok|Snapchat|GSA\/|; wv\)/i.test(ua);
+
+      const showInstallMsg = (html) => {
+        installMsg.innerHTML = html;
         installMsg.hidden = false;
+      };
+
+      const showInstallHelp = () => {
+        if (isIOS) {
+          showInstallMsg('<strong>Install on iPhone or iPad</strong><ol><li>Open this page in Safari.</li><li>Tap the Share button (the square with an up arrow).</li><li>Tap <em>Add to Home Screen</em>, then tap <em>Add</em>.</li></ol>');
+          return;
+        }
+        if (isInApp) {
+          showInstallMsg('<strong>Open this page in Chrome</strong><p>This page is inside another app, so it cannot install RADLAB. Tap the menu (⋮ or ⋯) and choose <em>Open in Chrome</em>. Or copy the link and paste it into Chrome.</p>');
+          return;
+        }
+        if (/Android/i.test(ua)) {
+          showInstallMsg('<strong>Install from Chrome</strong><ol><li>Tap the three-dot menu (⋮) at the top right of Chrome.</li><li>Tap <em>Install app</em> or <em>Add to Home screen</em>.</li><li>Tap <em>Install</em> or <em>Add</em> to confirm.</li></ol><p>If you do not see that option, open this link in full Chrome. Links opened from other apps can hide it.</p>');
+          return;
+        }
+        showInstallMsg('<strong>Install from your browser</strong><p>Tap the install icon in the address bar, or open the browser menu and choose <em>Install RADLAB</em> or <em>Install app</em>.</p>');
       };
 
       window.addEventListener('beforeinstallprompt', (event) => {
@@ -24,18 +44,14 @@
 
       installBtn.addEventListener('click', async () => {
         if (deferredPrompt) {
-          deferredPrompt.prompt();
-          try { await deferredPrompt.userChoice; } catch (err) { /* the user closed the prompt */ }
+          const promptEvent = deferredPrompt;
           deferredPrompt = null;
+          installMsg.hidden = true;
+          promptEvent.prompt();
+          try { await promptEvent.userChoice; } catch (err) { /* the user closed the prompt */ }
           return;
         }
-        const ua = navigator.userAgent || '';
-        const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        if (isIOS) {
-          showInstallMsg('On iPhone or iPad: tap the Share button, then choose "Add to Home Screen".');
-        } else {
-          showInstallMsg('Open your browser menu and choose "Install app" or "Add to Home screen".');
-        }
+        showInstallHelp();
       });
 
       window.addEventListener('appinstalled', () => {

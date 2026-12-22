@@ -1,5 +1,5 @@
 /* RADLAB service worker: keeps the app working offline after the first visit. */
-const CACHE_NAME = 'radlab-v2';
+const CACHE_NAME = 'radlab-v3';
 const APP_SHELL = [
   './',
   './index.html',

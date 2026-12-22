@@ -7,9 +7,12 @@ An installable phone app for radiography students. It runs in the browser and wo
 ## Install it on a phone
 
 **Android (Chrome, Edge, Samsung Internet)**
-1. Open the app link in the browser.
-2. Tap **Install app** on the home screen, or open the browser menu and choose **Install app** / **Add to Home screen**.
-3. Confirm. RADLAB appears on the home screen and opens without the browser bars.
+1. Open the app link in Chrome. Do not use an in-app browser.
+2. Tap **Install app** on the home screen.
+3. If no install box appears: tap the three-dot menu (⋮) at the top right, tap **Install app** or **Add to Home screen**, then confirm.
+4. RADLAB appears on the home screen and opens without the browser bars.
+
+If the menu has no **Install app** or **Add to Home screen** item, the link was opened inside another app. Tap the menu and choose **Open in Chrome**, or copy the link into Chrome, then try again.
 
 **iPhone or iPad (Safari)**
 1. Open the app link in Safari.
