@@ -1,5 +1,5 @@
 /* RADLAB service worker: keeps the app working offline after the first visit. */
-const CACHE_NAME = 'radlab-v3';
+const CACHE_NAME = 'radlab-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -20,7 +20,8 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      // 'reload' skips the browser HTTP cache, so a new deploy is never stored stale.
+      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -43,7 +44,7 @@ self.addEventListener('fetch', (event) => {
   // Pages: try the network first so updates arrive, then fall back to the cached shell.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
@@ -54,17 +55,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static files: serve from the cache, then fetch and store.
+  // Static files: serve the cached copy fast, then refresh it in the background.
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
+      const fresh = fetch(request, { cache: 'no-cache' })
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || fresh;
     })
   );
 });
