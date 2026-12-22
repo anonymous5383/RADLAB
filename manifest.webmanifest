@@ -1,0 +1,54 @@
+{
+  "name": "RADLAB — Radiography Study Atlas",
+  "short_name": "RADLAB",
+  "description": "A hands-on study guide for radiography students: X-ray physics, image quality, positioning, radiation safety, technique maths, a quiz and a glossary.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060a12",
+  "theme_color": "#060a12",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "medical"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Positioning atlas",
+      "short_name": "Positioning",
+      "url": "./#positioning",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Quiz",
+      "short_name": "Quiz",
+      "url": "./#quiz",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Technique maths",
+      "short_name": "Maths",
+      "url": "./#maths",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
