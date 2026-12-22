@@ -1,0 +1,63 @@
+    <section class="section" id="maths">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span>06</span> / Technique maths</p>
+          <h2>Change one thing. Keep the exposure.</h2>
+          <p class="section-lead">Use the 15% rule, the direct square law and grid conversion factors to adjust mAs when you change kVp, distance or grid.</p>
+        </div>
+
+        <div class="card calc">
+          <div class="calc-grid">
+            <fieldset>
+              <legend>Original technique</legend>
+              <div class="calc-fields">
+                <label class="field"><span>kVp</span><input id="calc-old-kvp" type="number" min="1" step="1" value="100" inputmode="decimal"></label>
+                <label class="field"><span>mAs</span><input id="calc-old-mas" type="number" min="0.1" step="any" value="5" inputmode="decimal"></label>
+                <label class="field"><span>SID (cm)</span><input id="calc-old-sid" type="number" min="1" step="1" value="180" inputmode="decimal"></label>
+                <label class="field"><span>Grid</span>
+                  <select id="calc-old-grid">
+                    <option value="1" selected>None (GCF 1)</option>
+                    <option value="2">5:1 (GCF 2)</option>
+                    <option value="3">6:1 (GCF 3)</option>
+                    <option value="4">8:1 (GCF 4)</option>
+                    <option value="5">12:1 (GCF 5)</option>
+                    <option value="6">16:1 (GCF 6)</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>New technique</legend>
+              <div class="calc-fields">
+                <label class="field"><span>kVp</span><input id="calc-new-kvp" type="number" min="1" step="1" value="115" inputmode="decimal"></label>
+                <label class="field"><span>SID (cm)</span><input id="calc-new-sid" type="number" min="1" step="1" value="180" inputmode="decimal"></label>
+                <label class="field"><span>Grid</span>
+                  <select id="calc-new-grid">
+                    <option value="1">None (GCF 1)</option>
+                    <option value="2">5:1 (GCF 2)</option>
+                    <option value="3">6:1 (GCF 3)</option>
+                    <option value="4" selected>8:1 (GCF 4)</option>
+                    <option value="5">12:1 (GCF 5)</option>
+                    <option value="6">16:1 (GCF 6)</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="calc-result" aria-live="polite">
+            <div>
+              <p class="result-kicker">New mAs</p>
+              <p class="result-big"><span id="calc-out">10.0</span><small>mAs</small></p>
+            </div>
+            <ul class="calc-breakdown" id="calc-breakdown">
+              <li><span>kVp: 100 → 115 (15% rule)</span><span>× 0.50</span></li>
+              <li><span>SID: 180 → 180 cm</span><span>× 1.00</span></li>
+              <li><span>Grid: None → 8:1</span><span>× 4.00</span></li>
+            </ul>
+          </div>
+
+          <p class="calc-note">The 15% rule is a rule of thumb. Real exposure change varies with the part, the kVp range and the system. AEC ends the exposure when the detector has enough signal, so always check the EI or DI on the image. Technique charts and department protocol come first.</p>
+        </div>
+      </div>
+    </section>
