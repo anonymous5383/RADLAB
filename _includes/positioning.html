@@ -1,0 +1,171 @@
+    <section class="section" id="positioning">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span>04</span> / Positioning atlas</p>
+          <h2>Set the part. Centre the beam. Critique the result.</h2>
+          <p class="section-lead">Six core projections with the setup, the technique snapshot and the checks a clinical instructor will look for. Use the filters to focus on one region.</p>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filter projections by region">
+          <button class="chip active" type="button" data-filter="all" aria-pressed="true">All projections</button>
+          <button class="chip" type="button" data-filter="chest" aria-pressed="false">Chest</button>
+          <button class="chip" type="button" data-filter="skeleton" aria-pressed="false">Skeleton</button>
+          <button class="chip" type="button" data-filter="abdomen" aria-pressed="false">Abdomen</button>
+          <button class="chip" type="button" data-filter="skull" aria-pressed="false">Skull</button>
+        </div>
+
+        <div class="atlas-grid" id="atlas-grid">
+          <article class="card proj" data-region="chest">
+            <div class="proj-top"><span class="region-tag">Chest</span><span class="proj-code">PA · erect</span></div>
+            <h3>Chest — PA erect</h3>
+            <p class="proj-label">Set-up</p>
+            <ol class="setup">
+              <li>Stand the patient facing the upright detector. The anterior chest touches the receptor.</li>
+              <li>Chin on top of the receptor. Roll the shoulders forward and put the backs of the hands on the hips.</li>
+              <li>Centre the midline. Collimate to the lung margins.</li>
+            </ol>
+            <p class="proj-label">Technique</p>
+            <dl class="tech-grid">
+              <div><dt>SID</dt><dd>180 cm (72 in)</dd></div>
+              <div><dt>Central ray</dt><dd>Horizontal, T7 (about 8–10 cm below the jugular notch)</dd></div>
+              <div><dt>kVp</dt><dd>110–125 with AEC (two outer cells)</dd></div>
+              <div><dt>Breathing</dt><dd>Full inspiration, exposure on the second full breath</dd></div>
+            </dl>
+            <p class="proj-label">Critique</p>
+            <ul class="critique">
+              <li><span class="check" aria-hidden="true">✓</span>Medial ends of the clavicles equidistant from the spinous processes.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Scapulae rotated out of the lung fields.</li>
+              <li><span class="check" aria-hidden="true">✓</span>9–10 posterior ribs visible above the diaphragm.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Apices, costophrenic angles and both lungs included. Upright marker visible. DI on target.</li>
+            </ul>
+          </article>
+
+          <article class="card proj" data-region="chest">
+            <div class="proj-top"><span class="region-tag">Chest</span><span class="proj-code">Lateral · upright</span></div>
+            <h3>Chest — left lateral</h3>
+            <p class="proj-label">Set-up</p>
+            <ol class="setup">
+              <li>Stand the patient in a left lateral position: left side against the upright detector. The heart is closer to the receptor, so it magnifies less.</li>
+              <li>Raise the arms above the head or hold them forward, clear of the field. Lift the chin.</li>
+              <li>Keep the midcoronal plane parallel to the receptor. Centre at T7.</li>
+            </ol>
+            <p class="proj-label">Technique</p>
+            <dl class="tech-grid">
+              <div><dt>SID</dt><dd>180 cm (72 in)</dd></div>
+              <div><dt>Central ray</dt><dd>Horizontal, T7</dd></div>
+              <div><dt>kVp</dt><dd>110–125 with AEC</dd></div>
+              <div><dt>Breathing</dt><dd>Full inspiration, exposure on the second full breath</dd></div>
+            </dl>
+            <p class="proj-label">Critique</p>
+            <ul class="critique">
+              <li><span class="check" aria-hidden="true">✓</span>Both sides of the chest included. Posterior ribs and costophrenic angles visible.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Sternum seen in profile.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Arms and scapulae not in the field.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Full inspiration. No motion. Left marker visible.</li>
+            </ul>
+          </article>
+
+          <article class="card proj" data-region="skeleton">
+            <div class="proj-top"><span class="region-tag">Skeleton</span><span class="proj-code">PA · tabletop</span></div>
+            <h3>Hand — PA</h3>
+            <p class="proj-label">Set-up</p>
+            <ol class="setup">
+              <li>Seat the patient beside the table. Palm flat on the receptor, fingers slightly spread.</li>
+              <li>Keep the wrist and fingers straight. Centre the hand to the receptor midline.</li>
+              <li>Centre the central ray to the third MCP joint. Include the wrist if the order asks for it.</li>
+            </ol>
+            <p class="proj-label">Technique</p>
+            <dl class="tech-grid">
+              <div><dt>SID</dt><dd>100 cm (40 in)</dd></div>
+              <div><dt>Central ray</dt><dd>Perpendicular, third MCP joint</dd></div>
+              <div><dt>kVp</dt><dd>55–60, low mAs</dd></div>
+              <div><dt>Grid / notes</dt><dd>Tabletop, no grid for a typical adult hand. Small focal spot.</dd></div>
+            </dl>
+            <p class="proj-label">Critique</p>
+            <ul class="critique">
+              <li><span class="check" aria-hidden="true">✓</span>All five digits and the requested wrist anatomy included.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Fingers separated. No rotation. Joints open.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Soft tissue and thumb included.</li>
+              <li><span class="check" aria-hidden="true">✓</span>No motion. Marker visible.</li>
+            </ul>
+          </article>
+
+          <article class="card proj" data-region="skeleton">
+            <div class="proj-top"><span class="region-tag">Skeleton</span><span class="proj-code">AP · knee</span></div>
+            <h3>Knee — AP</h3>
+            <p class="proj-label">Set-up</p>
+            <ol class="setup">
+              <li>Patient supine or seated with the leg extended. Do not rotate the leg. The patella sits centred over the femur.</li>
+              <li>Centre the central ray about 1.3 cm (0.5 in) below the apex of the patella.</li>
+              <li>Collimate from the distal femur to the proximal tibia and fibula. Include the soft tissues at the sides.</li>
+            </ol>
+            <p class="proj-label">Technique</p>
+            <dl class="tech-grid">
+              <div><dt>SID</dt><dd>100 cm (40 in)</dd></div>
+              <div><dt>Central ray</dt><dd>Perpendicular, 1.3 cm below patellar apex</dd></div>
+              <div><dt>kVp</dt><dd>60–70, AEC or manual mAs</dd></div>
+              <div><dt>Grid / notes</dt><dd>Grid as per department policy. Suspended respiration.</dd></div>
+            </dl>
+            <p class="proj-label">Critique</p>
+            <ul class="critique">
+              <li><span class="check" aria-hidden="true">✓</span>Joint space open between femur and tibia.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Patella centred. Femoral condyles and tibial plateaus seen in profile.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Fibular head partly overlapped by the lateral tibial condyle.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Distal femur and proximal tibia and fibula included. No rotation. No motion. Marker visible.</li>
+            </ul>
+          </article>
+
+          <article class="card proj" data-region="abdomen">
+            <div class="proj-top"><span class="region-tag">Abdomen</span><span class="proj-code">Supine · KUB</span></div>
+            <h3>Abdomen — supine (KUB)</h3>
+            <p class="proj-label">Set-up</p>
+            <ol class="setup">
+              <li>Patient supine with the arms on the chest, out of the abdominal field.</li>
+              <li>Centre the midline at the level of the iliac crests (about L4).</li>
+              <li>Use a 35 × 43 cm receptor. Collimate to include the symphysis pubis and the lower diaphragm when possible.</li>
+            </ol>
+            <p class="proj-label">Technique</p>
+            <dl class="tech-grid">
+              <div><dt>SID</dt><dd>100 cm (40 in)</dd></div>
+              <div><dt>Central ray</dt><dd>Vertical, midline, iliac crest level</dd></div>
+              <div><dt>kVp</dt><dd>70–80 with grid</dd></div>
+              <div><dt>Breathing</dt><dd>Suspended respiration</dd></div>
+            </dl>
+            <p class="proj-label">Critique</p>
+            <ul class="critique">
+              <li><span class="check" aria-hidden="true">✓</span>Ordered anatomy included from the lower diaphragm to the symphysis pubis.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Symphysis pubis not cut off at the bottom of the image.</li>
+              <li><span class="check" aria-hidden="true">✓</span>No arms or unnecessary tissue in the field. Bowel gas pattern is visible.</li>
+              <li><span class="check" aria-hidden="true">✓</span>No motion. Marker visible. DI on target.</li>
+            </ul>
+          </article>
+
+          <article class="card proj" data-region="skull">
+            <div class="proj-top"><span class="region-tag">Skull</span><span class="proj-code">Lateral</span></div>
+            <h3>Skull — lateral</h3>
+            <p class="proj-label">Set-up</p>
+            <ol class="setup">
+              <li>Seat or stand the patient upright. Put the side of interest closest to the receptor.</li>
+              <li>Midline sagittal plane (MSP) parallel to the receptor. Interpupillary line perpendicular to the receptor, so there is no tilt.</li>
+              <li>Centre 5 cm (2 in) above the external auditory meatus (EAM). Collimate to the skull.</li>
+            </ol>
+            <p class="proj-label">Technique</p>
+            <dl class="tech-grid">
+              <div><dt>SID</dt><dd>100 cm (40 in)</dd></div>
+              <div><dt>Central ray</dt><dd>Perpendicular, 5 cm above the EAM</dd></div>
+              <div><dt>kVp</dt><dd>70–80 with grid</dd></div>
+              <div><dt>Breathing</dt><dd>Suspended respiration</dd></div>
+            </dl>
+            <p class="proj-label">Critique</p>
+            <ul class="critique">
+              <li><span class="check" aria-hidden="true">✓</span>Sella turcica and skull base seen in profile.</li>
+              <li><span class="check" aria-hidden="true">✓</span>Whole skull included from vertex to occiput and skull base.</li>
+              <li><span class="check" aria-hidden="true">✓</span>No rotation or tilt.</li>
+              <li><span class="check" aria-hidden="true">✓</span>No motion. Marker visible. DI on target.</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="table-note atlas-note">Technique values are starting points for adult patients. Always use your department protocol, AEC and your clinical instructor's guidance.</p>
+      </div>
+    </section>
