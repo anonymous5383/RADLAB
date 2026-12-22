@@ -1,0 +1,116 @@
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Study atlas for radiography students</p>
+          <h1 id="hero-title">See through the body.<br><span class="grad">Understand the beam.</span></h1>
+          <p class="lead">From thermionic emission to a critique-ready chest radiograph: a hands-on field guide to the physics, positioning and protection behind every image.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tube">Start with the tube <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#quiz">Test yourself</a>
+            <button class="btn btn-ghost btn-install" id="install-btn" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+              Install app
+            </button>
+          </div>
+          <p class="install-msg" id="install-msg" role="status" hidden></p>
+          <dl class="stats">
+            <div class="stat"><dt>06</dt><dd>positioning guides</dd></div>
+            <div class="stat"><dt>33</dt><dd>glossary terms</dd></div>
+            <div class="stat"><dt>10</dt><dd>quiz questions</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="tube-card">
+            <div class="tube-card-head">
+              <span class="mono">TUBE_SCHEMATIC.svg</span>
+              <span class="live"><i aria-hidden="true"></i>SIMULATED</span>
+            </div>
+            <svg class="tube-svg" viewBox="0 0 560 430" role="img" aria-labelledby="tubeSvgTitle tubeSvgDesc">
+              <title id="tubeSvgTitle">Simple X-ray tube schematic</title>
+              <desc id="tubeSvgDesc">A cathode on the left sends an electron stream to an angled tungsten anode on the right. The X-ray beam exits downward through collimator shutters to an image receptor.</desc>
+              <defs>
+                <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5fd4ff" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="#5fd4ff" stop-opacity=".04"/>
+                </linearGradient>
+                <linearGradient id="gTarget" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffd7a1"/>
+                  <stop offset=".55" stop-color="#ff9d4d"/>
+                  <stop offset="1" stop-color="#b85a1c"/>
+                </linearGradient>
+                <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#16263c"/>
+                  <stop offset="1" stop-color="#0a1320"/>
+                </linearGradient>
+                <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#ffb35c" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="gDet" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8fe3ff" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#3a6ea8" stop-opacity=".55"/>
+                </linearGradient>
+              </defs>
+
+              <g stroke="#5fd4ff" stroke-opacity=".45" stroke-width="1.5" fill="none">
+                <path d="M14 40V14h26"/><path d="M546 40V14h-26"/><path d="M14 390v26h26"/><path d="M546 390v26h-26"/>
+              </g>
+
+              <text x="280" y="29" text-anchor="middle" class="svg-accent">X-RAY TUBE · THE SHORT VERSION</text>
+
+              <!-- glass envelope -->
+              <rect x="48" y="42" width="464" height="158" rx="79" fill="url(#gGlass)" stroke="#7ba3c9" stroke-opacity=".35"/>
+
+              <!-- cathode -->
+              <rect x="100" y="88" width="22" height="60" rx="6" fill="#1b2c44" stroke="#7ba3c9" stroke-opacity=".5"/>
+              <path d="M122 96h22q14 0 14 16v12q0 16-14 16h-22z" fill="#15243a" stroke="#7ba3c9" stroke-opacity=".5"/>
+              <path d="M136 106q7 6 0 12q-7 6 0 12" fill="none" stroke="#ffb35c" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- electron stream -->
+              <line class="ebeam" x1="160" y1="118" x2="366" y2="118" stroke="#e8f4ff" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="232" y="106" fill="#8fe3ff" opacity=".85">e−</text>
+
+              <!-- anode -->
+              <rect x="402" y="106" width="52" height="24" rx="5" fill="#33465f" stroke="#7ba3c9" stroke-opacity=".45"/>
+              <rect x="454" y="92" width="30" height="52" rx="7" fill="#263850" stroke="#7ba3c9" stroke-opacity=".45"/>
+              <g transform="rotate(-16 386 118)">
+                <rect x="372" y="74" width="28" height="88" rx="5" fill="url(#gTarget)" stroke="#ffd7a1" stroke-opacity=".55"/>
+              </g>
+              <circle class="target-glow" cx="377" cy="118" r="30" fill="url(#gGlow)"/>
+
+              <!-- primary beam -->
+              <polygon points="372,126 236,330 480,330" fill="url(#gBeam)"/>
+              <line x1="372" y1="126" x2="355" y2="330" stroke="#8fe3ff" stroke-opacity=".35" stroke-dasharray="3 5"/>
+
+              <!-- collimator shutters -->
+              <rect x="250" y="246" width="48" height="14" rx="3" fill="#2a3b52" stroke="#7ba3c9" stroke-opacity=".5"/>
+              <rect x="430" y="246" width="48" height="14" rx="3" fill="#2a3b52" stroke="#7ba3c9" stroke-opacity=".5"/>
+
+              <!-- labels -->
+              <text x="72" y="76">CATHODE (−)</text>
+              <path d="M118 81l16 12" fill="none" stroke="#7ba3c9" stroke-opacity=".5"/>
+              <text x="448" y="76" text-anchor="end">ANODE (+)</text>
+              <path d="M440 81l-26 14" fill="none" stroke="#7ba3c9" stroke-opacity=".5"/>
+              <text x="406" y="184" text-anchor="middle">TUNGSTEN TARGET</text>
+              <path d="M396 174l-14-38" fill="none" stroke="#7ba3c9" stroke-opacity=".5"/>
+              <text x="206" y="258" text-anchor="end">COLLIMATOR</text>
+              <path d="M212 254l36-3" fill="none" stroke="#7ba3c9" stroke-opacity=".5"/>
+              <text x="330" y="298" text-anchor="middle" class="svg-accent">PRIMARY BEAM</text>
+
+              <!-- image receptor -->
+              <rect x="224" y="334" width="264" height="54" rx="8" fill="#0a1422" stroke="#5fd4ff" stroke-opacity=".4"/>
+              <rect x="234" y="342" width="244" height="38" rx="4" fill="url(#gDet)" opacity=".75"/>
+              <path d="M258 342v38M300 342v38M342 342v38M384 342v38M426 342v38M458 342v38" stroke="#07111c" stroke-opacity=".3"/>
+              <g class="scanline"><rect x="234" y="342" width="244" height="2" fill="#eaffff" opacity=".8"/></g>
+              <text x="356" y="411" text-anchor="middle">IMAGE RECEPTOR</text>
+            </svg>
+            <figcaption class="readouts">
+              <div><span>kVp</span><strong>120</strong></div>
+              <div><span>mAs</span><strong>4.0</strong></div>
+              <div><span>SID</span><strong>180 cm</strong></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
